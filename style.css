@@ -35,7 +35,7 @@ p, h1, h2, h4{
     font-family: var(--TEXT-FONT);
 }
 
-button {
+button, .hero .btn {
     width: 10rem;
     padding: 0.5rem;
     background-color: var(--PRIMARY-COLOR);
@@ -45,28 +45,32 @@ button {
     transition: all 0.3s ease-in-out;
 }
 
-button:hover{
+button:hover, 
+button:focus, 
+.hero .btn:hover, 
+.hero .btn:hover{
     background-color: var(--SECONDARY-COLOR);
     transform: scale(1.1);
 }
 
-button:active{
+button:active, .btn:active{
     background-color:#805939;
 }
 /* header */
 
 header{
-    position:sticky;
+    position:fixed;
+    background-color: var(--TEXT-PRICIPAL);
+    padding-inline: 1rem;
     top: 0;
-    width: 100vw;
+    width: 100%;
 }
 .navbar{
-    background-color: var(--TEXT-PRICIPAL);
     display: flex;
     flex-flow: row nowrap;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 2rem;
+    padding: 1rem 1rem;
     position: relative;
     
 }
@@ -123,15 +127,15 @@ header{
 
 
 .nav-items{
-    padding: 1rem;
-    width: 100vw;
+    padding: 0 1rem;
+    width: 100%;
     display: flex;
     flex-flow: column nowrap;
     align-items: center;
     list-style-type: none;
     gap: 1rem;
     position: absolute;
-    top: 3.6rem;
+    top: 2.6rem;
     left: -150vw;
     background-color:#2a2522c4;
     backdrop-filter: blur(5px);
@@ -140,7 +144,7 @@ header{
 }
 
 .nav-item a:any-link{
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     text-decoration: none;
     color: var(--FOND-ALTERNE);
     transition: all 0.3s ease-in-out;
@@ -175,6 +179,9 @@ header{
 /* config-desktop*/
 
 @media screen and (min-width:1024px){
+    .navbar{
+        padding-block: 0;
+    }
     .hbg-menu{
         display: none;
     }
@@ -200,6 +207,16 @@ section{
     padding-inline: 1rem;
 }
 
+main{
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+    padding:1rem 0 2rem 0;
+    margin-bottom: 4rem;
+    gap: 4rem;
+}
+
 /* Produits */
 
 .produits{
@@ -208,7 +225,6 @@ section{
     justify-content: center;
     align-items: center;
     gap: 2rem;
-    margin-block: 5rem;
 }
 
 .produits-head{
@@ -261,7 +277,7 @@ img{
     }
 
     .produits{
-        margin-block: 7rem;
+        
         gap: 3rem;
     }
     .produits-list{
@@ -278,7 +294,7 @@ img{
     }
 
     .produits{
-        margin-block: 10rem;
+       
         gap: 4rem;
     }
     .produits-list{
@@ -320,6 +336,25 @@ footer .social-icons ul{
 footer .social-icons a:any-link{
     color:var(--PRIMARY-COLOR);
     font-size: 2rem;
+    transition: all 0.3s ease-in-out;
+}
+
+footer .social-icons a:hover, 
+footer .social-icons a:hover{
+    color:var(--SECONDARY-COLOR);
+    transform: scale(1.1);
     
 }
 
+
+/* css pour bootstrap */
+
+.hero{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.699), rgba(0, 0, 0, 0.699)), url(image/hero.gif);
+    background-size: cover;
+    height: 100vh;
+}
+
+.hero {
+    color: var(--FOND-ALTERNE);
+}
